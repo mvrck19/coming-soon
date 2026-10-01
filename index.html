@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>panoulis — something's cooking</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;
+       background:#ffd23f;color:#1b1b1b;font:700 clamp(1rem,3vw,1.4rem) system-ui,sans-serif}
+  h1{font-size:clamp(3rem,14vw,9rem);margin:0;letter-spacing:-.05em;line-height:.9}
+  .wiggle{display:inline-block;animation:w 1.2s ease-in-out infinite}
+  @keyframes w{50%{transform:rotate(-8deg) scale(1.15)}}
+  p{margin:1.5rem 0 0}
+  @media(prefers-reduced-motion:reduce){.wiggle{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>shit is<br>coming <span class="wiggle">🚧</span></h1>
+  <p>this site is cooking. check back soon.<br>xoxo panoulis</p>
+</main>
+</body>
+</html>
