@@ -3,21 +3,346 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>panoulis — something's cooking</title>
+<meta name="description" content="Websites, APIs and apps by Panoulis: Running hours, a weather forecast that checks which model was right, and DDCBright for Windows.">
+<title>Panoulis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;
-       background:#ffd23f;color:#1b1b1b;font:700 clamp(1rem,3vw,1.4rem) system-ui,sans-serif}
-  h1{font-size:clamp(3rem,14vw,9rem);margin:0;letter-spacing:-.05em;line-height:.9}
-  .wiggle{display:inline-block;animation:w 1.2s ease-in-out infinite}
-  @keyframes w{50%{transform:rotate(-8deg) scale(1.15)}}
-  p{margin:1.5rem 0 0}
-  @media(prefers-reduced-motion:reduce){.wiggle{animation:none}}
+  :root{
+    color-scheme: light;
+    --yellow:#ffd23f;
+    --ink:#1b1b1b;
+    --paper:#ffffff;
+    --mist:#f2f2ef;
+    --muted:#5c5c5c;
+    --line:#e4e2da;
+    --serif:"Young Serif", Georgia, serif;
+    --sans:"Figtree", system-ui, sans-serif;
+    --wrap:1180px;
+    --gutter:clamp(16px, 4vw, 40px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* links underlined with a yellow highlighter stroke */
+  .hl{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.28em;text-underline-offset:.08em;text-decoration-skip-ink:none;font-weight:600}
+  .hl:hover{text-decoration-color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:.5em;padding:.78em 1.35em;border:2px solid var(--ink);border-radius:999px;
+       background:var(--paper);color:var(--ink);font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;
+       transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn:active{transform:none;box-shadow:none}
+  .btn-primary{background:var(--yellow)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{box-shadow:3px 3px 0 var(--paper)}
+
+  /* ---------- header ---------- */
+  .site-header{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+  .wordmark{display:inline-flex;align-items:center;gap:.45em;font:1.45rem/1 var(--serif);text-decoration:none}
+  .wordmark::before{content:"";width:.72em;height:.72em;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+  .site-nav{display:flex;gap:clamp(14px,3vw,32px)}
+  .site-nav a{text-decoration:none;font-weight:600}
+  .site-nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.25em}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;
+        padding-block:clamp(24px,5vw,56px) clamp(56px,8vw,104px)}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,5.1rem);line-height:1.02;text-wrap:balance}
+  .lede{margin-top:1.4rem;max-width:44ch;font-size:1.2rem;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+
+  .hero-art{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;justify-self:end}
+  .sun{position:absolute;inset:7%;border-radius:50%;background:var(--yellow)}
+  .hero-browser{position:absolute;width:80%;left:0;top:19%;transform:rotate(-3deg)}
+  .hero-phone{position:absolute;width:33%;right:5%;bottom:3%;transform:rotate(6deg)}
+  .sticker{position:absolute;top:3%;right:3%;width:clamp(84px,19%,108px);aspect-ratio:1;border-radius:50%;
+           background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;text-align:center;
+           padding:10px;font:600 clamp(.68rem,1.4vw,.8rem)/1.2 var(--sans);transform:rotate(10deg)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero-browser{animation:browser-in .6s ease both}
+    .hero-phone{animation:phone-in .75s cubic-bezier(.2,.8,.2,1) .2s both}
+    .sticker{animation:sticker-in .5s cubic-bezier(.3,1.6,.5,1) .7s both}
+    @keyframes browser-in{from{opacity:0;transform:translateY(16px) rotate(-3deg)}}
+    @keyframes phone-in{from{opacity:0;transform:translateY(56px) rotate(16deg)}}
+    @keyframes sticker-in{from{opacity:0;transform:scale(.4) rotate(-20deg)}}
+  }
+
+  /* ---------- device frames ---------- */
+  .browser{border:2px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden}
+  .chrome{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:2px solid var(--ink)}
+  .chrome i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+  .url{flex:1;margin-left:8px;height:16px;border-radius:8px;background:var(--mist);font:500 10px/16px var(--sans);
+       padding-inline:8px;color:var(--muted);overflow:hidden;white-space:nowrap}
+  .page{aspect-ratio:16/10;padding:5%;display:flex;flex-direction:column;gap:7%;background:var(--page,var(--paper))}
+
+  .phone{aspect-ratio:9/19;border-radius:15%/7%;background:var(--ink);padding:3.5%}
+  .screen{position:relative;height:100%;border-radius:12%/5.6%;background:var(--screen,var(--paper));overflow:hidden;
+          display:flex;flex-direction:column;gap:7px;padding:24% 9% 7%}
+  .screen::before{content:"";position:absolute;top:2.6%;left:50%;width:34%;height:3.4%;border-radius:99px;background:var(--ink);transform:translateX(-50%)}
+
+  /* tiny UI pieces drawn in CSS */
+  .ui{--fg:var(--ink)}
+  .ln{display:block;height:6px;border-radius:3px;background:var(--fg);opacity:.15;flex:none}
+  .ln.h{height:10px;opacity:.85}
+  .w-15{width:15%}.w-25{width:25%}.w-35{width:35%}.w-50{width:50%}.w-65{width:65%}.w-80{width:80%}.w-100{width:100%}
+  .row{display:flex;align-items:center;gap:7px}
+  .row.between{justify-content:space-between}
+  .col{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+  .box{border-radius:7px;background:var(--accent)}
+  .soft{background:var(--soft)}
+  .dotc{width:20px;height:20px;border-radius:50%;background:var(--accent);flex:none}
+  .dotc.sm{width:12px;height:12px}
+  .pill{height:16px;border-radius:99px;background:var(--accent);flex:none}
+  .grow{flex:1}
+  .tabbar{margin-top:auto;display:flex;justify-content:space-around;padding-top:8px;border-top:1px solid rgb(0 0 0 / .08)}
+  .tabbar span{width:12px;height:12px;border-radius:4px;background:var(--fg);opacity:.2}
+  .tabbar span:first-child{background:var(--accent);opacity:1}
+
+  /* ---------- work ---------- */
+  .section{padding-block:clamp(56px,9vw,112px)}
+  .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,4vw,40px)}
+  .section-head h2,.about h2,.contact h2{font-size:clamp(2.1rem,4.4vw,3.3rem)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter{display:inline-flex;align-items:center;gap:.5em;padding:.55em 1em;border:2px solid var(--ink);border-radius:999px;
+          background:var(--paper);font:600 .95rem/1 var(--sans);color:var(--ink);cursor:pointer}
+  .filter .count{font-weight:500;color:var(--muted)}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .filter[aria-pressed="true"] .count{color:var(--yellow)}
+
+  .projects{list-style:none;margin:0;padding:0}
+  .project{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;
+           padding-block:clamp(28px,4.5vw,52px);border-top:1px solid var(--line)}
+  .project[hidden]{display:none}
+  .project.flip .project-art{order:2}
+  .project-art{position:relative;aspect-ratio:4/3;border-radius:22px;background:var(--panel);display:grid;place-items:center;overflow:hidden}
+  .project-art .phone{width:min(28%,156px)}
+  .project-art .browser{width:84%}
+  .project h3{font-size:clamp(1.8rem,3vw,2.3rem)}
+  .meta{margin-top:.45rem;color:var(--muted);font-weight:500}
+  .desc{margin-top:1.1rem;max-width:46ch}
+  .stack{margin-top:.9rem;font-size:.95rem;color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:1.4rem}
+
+  /* per-project palettes */
+  .p-running{--panel:#2e3237}
+  .p-weather{--panel:#cfdde6}
+  .p-ddc    {--panel:#e5ddf3}
+  .p-hero   {--accent:var(--yellow);--soft:#fff3c4}
+
+  .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .flyout{width:min(72%,360px);height:auto;border:2px solid var(--ink);border-radius:12px;transform:rotate(-2deg)}
+
+  .ring{width:62%;aspect-ratio:1;margin:4px auto;border-radius:50%;
+        background:conic-gradient(var(--accent) 0 72%, var(--soft) 0);
+        -webkit-mask:radial-gradient(circle, transparent 54%, #000 55%);mask:radial-gradient(circle, transparent 54%, #000 55%)}
+  .bars{display:flex;align-items:end;gap:5%;height:44px}
+  .bars span{flex:1;border-radius:3px 3px 0 0;background:var(--accent)}
+  .bars span:last-child{background:var(--soft)}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+  .section.about{padding-top:clamp(16px,3vw,40px)}
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:22px;background:var(--yellow);border:2px solid var(--ink);
+            display:grid;place-items:center;font:clamp(5rem,12vw,8rem)/1 var(--serif)}
+  .portrait small{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:500 .85rem/1.3 var(--sans)}
+  .about p{max-width:58ch;margin-top:1.2rem}
+  .about h3{font:600 1rem/1.3 var(--sans);margin-top:2rem}
+  .tools{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .tools li{padding:.38em .9em;border:1.5px solid var(--line);border-radius:999px;font-size:.95rem;font-weight:500;background:var(--paper)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--yellow)}
+  .contact .wrap{padding-block:clamp(64px,10vw,128px)}
+  .contact h2{max-width:16ch}
+  .contact p{margin-top:1.2rem;max-width:48ch;font-size:1.15rem}
+  .contact .actions{align-items:center;gap:16px 28px}
+  .socials{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .socials a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+  .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:28px;color:var(--muted);font-size:.95rem}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .hero-art{justify-self:center;max-width:460px}
+    .project,.about{grid-template-columns:1fr}
+    .project.flip .project-art{order:0}
+    .about .portrait{max-width:300px}
+  }
+  @media (max-width:480px){
+    .site-nav a:nth-child(2){display:none}
+    .screen{gap:5px}
+    .ln.h{height:8px}
+    .ln{height:5px}
+    .dotc{width:14px;height:14px}
+  }
 </style>
 </head>
-<body>
+<body id="top">
+
+<header class="site-header wrap">
+  <a class="wordmark" href="#top">panoulis</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
 <main>
-  <h1>shit is<br>coming <span class="wiggle">🚧</span></h1>
-  <p>this site is cooking. check back soon.<br>xoxo panoulis</p>
+  <section class="hero wrap">
+    <div>
+      <h1>Hey, I’m Panoulis. I&nbsp;build apps and websites.</h1>
+      <p class="lede">Three things I’ve built and run: a planner for the best times to go running, a weather forecast that checks which model was actually right, and a Windows app for monitor brightness.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+
+      <div class="browser hero-browser ui p-hero">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">panoulis.dev</span></div>
+        <div class="page">
+          <div class="row between"><span class="ln h w-15"></span><span class="row w-35"><span class="ln grow"></span><span class="ln grow"></span><span class="ln grow"></span></span></div>
+          <div class="row grow" style="gap:6%;align-items:stretch">
+            <div class="col" style="justify-content:center;gap:8px">
+              <span class="ln h w-80"></span><span class="ln h w-65"></span>
+              <span class="ln w-100"></span><span class="ln w-80"></span>
+              <span class="pill w-35" style="margin-top:4px"></span>
+            </div>
+            <div class="box grow"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone hero-phone ui p-hero">
+        <div class="screen">
+          <span class="ln h w-65"></span>
+          <div class="box" style="height:22%"></div>
+          <div class="row"><span class="dotc sm"></span><div class="col"><span class="ln w-80"></span></div></div>
+          <div class="row"><span class="dotc sm"></span><div class="col"><span class="ln w-65"></span></div></div>
+          <div class="row"><span class="dotc sm"></span><div class="col"><span class="ln w-80"></span></div></div>
+          <div class="tabbar"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="sticker">Open to new projects</div>
+    </div>
+  </section>
+
+  <section id="work" class="section wrap" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count">3</span></button>
+        <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps <span class="count">1</span></button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">Websites <span class="count">2</span></button>
+      </div>
+    </div>
+
+    <ul class="projects">
+      <!-- Project 1: website -->
+      <li class="project p-running" data-kind="web">
+        <div class="project-art" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span class="url">run.panoulis.dev</span></div>
+            <img class="shot" src="img/running-hours.png" alt="" width="960" height="600" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <h3>Running hours</h3>
+          <p class="meta">Website, 2026</p>
+          <p class="desc">Shows the good times to run in the coming week where you are. Every hour is checked against what studies of runners found about heat, humidity, wind and rain, and the next good run is pinned on a race bib.</p>
+          <p class="stack">Made with HTML, CSS and JavaScript, on top of my weather API</p>
+          <div class="links"><a class="hl" href="https://run.panoulis.dev">Visit the site</a></div>
+        </div>
+      </li>
+
+      <!-- Project 2: website, API and command-line tool -->
+      <li class="project p-weather" data-kind="web">
+        <div class="project-art" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span class="url">weather.panoulis.dev</span></div>
+            <img class="shot" src="img/weather.png" alt="" width="960" height="600" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <h3>Weather, from the model that got it right</h3>
+          <p class="meta">Website, API and command-line tool, 2025</p>
+          <p class="desc">Fourteen weather models forecast the same week. This checks which one was actually right where you are, against the ERA5 weather records, separately for temperature, rain and wind and for every day ahead. The forecast then takes each day from that day's winners.</p>
+          <p class="stack">Made with Python, FastAPI and JavaScript, with Open-Meteo data</p>
+          <div class="links"><a class="hl" href="https://weather.panoulis.dev">Visit the site</a><a class="hl" href="https://github.com/mvrck19/idcweather">See the code on GitHub</a></div>
+        </div>
+      </li>
+
+      <!-- Project 3: Windows app -->
+      <li class="project p-ddc" data-kind="app">
+        <div class="project-art" aria-hidden="true">
+          <img class="flyout" src="img/ddcbright-flyout.png" alt="" width="334" height="245" loading="lazy">
+        </div>
+        <div>
+          <h3>DDCBright</h3>
+          <p class="meta">Windows app, 2025</p>
+          <p class="desc">Monitor brightness from the Windows tray: a slider for each screen, a schedule that fades the screens in the evening, and an ambient mode that reads the room light through the webcam and learns how bright you like it.</p>
+          <p class="stack">Made with C#, .NET 8, WPF and WPF-UI</p>
+          <div class="links"><a class="hl" href="https://bright.panoulis.dev">Visit the site</a><a class="hl" href="https://github.com/mvrck19/ddcbright">See the code on GitHub</a></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
 </main>
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Got an app or a site in mind? Let’s talk.</h2>
+    <p>I’m taking on freelance projects and open to full-time roles. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="mailto:hello@panoulis.dev">hello@panoulis.dev</a>
+      <ul class="socials">
+        <li><a href="https://github.com/mvrck19">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer wrap">
+  <span>© 2026 Panoulis</span>
+  <span>Still cooking more 🚧</span>
+</footer>
+
+<script>
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  const projects = [...document.querySelectorAll('.project')];
+
+  function applyFilter(kind) {
+    let shown = 0;
+    projects.forEach((el) => {
+      const visible = kind === 'all' || el.dataset.kind === kind;
+      el.hidden = !visible;
+      if (visible) {
+        el.classList.toggle('flip', shown % 2 === 1);
+        shown++;
+      }
+    });
+    filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
+  }
+
+  filterButtons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+  applyFilter('all');
+</script>
 </body>
 </html>
