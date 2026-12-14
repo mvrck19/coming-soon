@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 420" width="340" height="420" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="340" height="420" rx="10" fill="#0F1923"/>
+  <rect x="0.5" y="0.5" width="339" height="419" rx="10" fill="none" stroke="#2B3E50"/>
+  <!-- Title bar -->
+  <path d="M1 10a9 9 0 0 1 9-9h320a9 9 0 0 1 9 9v24H1V10z" fill="#16222E"/>
+  <rect x="1" y="1" width="4" height="33" rx="2" fill="#FF4655"/>
+  <text x="16" y="22" fill="#ECE8E1" font-size="12" font-weight="700" letter-spacing="0.5">VALPICK</text>
+  <rect x="76" y="10" width="66" height="16" rx="3" fill="#123A32"/>
+  <text x="83" y="21" fill="#00E5B4" font-size="9" font-weight="700">● 3 FOUND</text>
+  <rect x="148" y="10" width="36" height="16" rx="3" fill="#1D2C3B"/>
+  <text x="154" y="21" fill="#8FA3B8" font-size="9" font-weight="600">Alt+V</text>
+
+  <!-- Tabs -->
+  <rect x="1" y="34" width="169" height="28" fill="#1D2C3B"/>
+  <text x="85" y="52" text-anchor="middle" fill="#FF4655" font-size="10" font-weight="700">PICK HELPER</text>
+  <rect x="170" y="34" width="169" height="28" fill="#0F1923"/>
+  <text x="254" y="52" text-anchor="middle" fill="#8FA3B8" font-size="10" font-weight="700">MY POOL</text>
+
+  <!-- Map bar -->
+  <rect x="10" y="70" width="320" height="30" rx="5" fill="#16222E"/>
+  <text x="20" y="89" fill="#8FA3B8" font-size="9" font-weight="700">MAP</text>
+  <rect x="48" y="76" width="76" height="18" rx="3" fill="#101B26" stroke="#2B3E50"/>
+  <text x="56" y="88" fill="#ECE8E1" font-size="10" font-weight="600">Ascent</text>
+  <text x="134" y="88" fill="#8FA3B8" font-size="9">Mid control • classic default</text>
+
+  <!-- Teammates -->
+  <rect x="10" y="106" width="320" height="52" rx="5" fill="#16222E"/>
+  <text x="20" y="121" fill="#8FA3B8" font-size="9" font-weight="700">TEAMMATES</text>
+  <rect x="20" y="128" width="71" height="22" rx="4" fill="#233547"/>
+  <text x="55" y="143" text-anchor="middle" fill="#FF4655" font-size="10" font-weight="700">Jett ×</text>
+  <rect x="96" y="128" width="71" height="22" rx="4" fill="#233547"/>
+  <text x="131" y="143" text-anchor="middle" fill="#4ECDC4" font-size="10" font-weight="700">Sova ×</text>
+  <rect x="172" y="128" width="71" height="22" rx="4" fill="#233547"/>
+  <text x="207" y="143" text-anchor="middle" fill="#F5B749" font-size="10" font-weight="700">Killjoy ×</text>
+  <rect x="248" y="128" width="72" height="22" rx="4" fill="#101B26"/>
+  <text x="284" y="143" text-anchor="middle" fill="#60758A" font-size="10" font-weight="600">P4</text>
+
+  <!-- Utility coverage -->
+  <rect x="10" y="164" width="320" height="28" rx="5" fill="#16222E"/>
+  <rect x="16" y="170" width="48" height="16" rx="3" fill="#3A1820"/>
+  <text x="40" y="181" text-anchor="middle" fill="#FF7A85" font-size="8.5" font-weight="700">Smokes</text>
+  <rect x="68" y="170" width="48" height="16" rx="3" fill="#3A1820"/>
+  <text x="92" y="181" text-anchor="middle" fill="#FF7A85" font-size="8.5" font-weight="700">Flash</text>
+  <rect x="120" y="170" width="48" height="16" rx="3" fill="#123A32"/>
+  <text x="144" y="181" text-anchor="middle" fill="#00E5B4" font-size="8.5" font-weight="700">Info</text>
+  <rect x="172" y="170" width="48" height="16" rx="3" fill="#123A32"/>
+  <text x="196" y="181" text-anchor="middle" fill="#00E5B4" font-size="8.5" font-weight="700">Flank</text>
+  <rect x="224" y="170" width="48" height="16" rx="3" fill="#123A32"/>
+  <text x="248" y="181" text-anchor="middle" fill="#00E5B4" font-size="8.5" font-weight="700">Entry</text>
+  <rect x="276" y="170" width="48" height="16" rx="3" fill="#123A32"/>
+  <text x="300" y="181" text-anchor="middle" fill="#00E5B4" font-size="8.5" font-weight="700">Stall</text>
+
+  <!-- Best picks header -->
+  <text x="14" y="210" fill="#ECE8E1" font-size="10" font-weight="700">BEST PICKS FOR YOU</text>
+  <text x="326" y="210" text-anchor="end" fill="#60758A" font-size="9">Balanced</text>
+
+  <!-- Card 1 -->
+  <rect x="10" y="218" width="320" height="58" rx="6" fill="#1D2C3B"/>
+  <text x="20" y="236" fill="#FF4655" font-size="11" font-weight="800">#1</text>
+  <text x="40" y="236" fill="#ECE8E1" font-size="12" font-weight="700">Omen</text>
+  <rect x="82" y="224" width="30" height="15" rx="3" fill="#101B26"/>
+  <text x="97" y="235" text-anchor="middle" fill="#A78BFA" font-size="8.5" font-weight="700">CON</text>
+  <text x="120" y="235" fill="#4ECDC4" font-size="9" font-weight="600">Good</text>
+  <rect x="294" y="223" width="28" height="18" rx="4" fill="#101B26"/>
+  <text x="308" y="236" text-anchor="middle" fill="#00E5B4" font-size="11" font-weight="800">86</text>
+  <text x="20" y="253" fill="#8FA3B8" font-size="9">Fills missing Controller • S-tier on Ascent • Synergy w/ Jett</text>
+  <text x="20" y="268" fill="#60758A" font-size="8.5">Role 32 | Util 24 | Syn 8 | Map 12 | You 14</text>
+
+  <!-- Card 2 -->
+  <rect x="10" y="282" width="320" height="58" rx="6" fill="#1D2C3B"/>
+  <text x="20" y="300" fill="#60758A" font-size="11" font-weight="800">#2</text>
+  <text x="40" y="300" fill="#ECE8E1" font-size="12" font-weight="700">Clove</text>
+  <rect x="80" y="288" width="30" height="15" rx="3" fill="#101B26"/>
+  <text x="95" y="299" text-anchor="middle" fill="#A78BFA" font-size="8.5" font-weight="700">CON</text>
+  <text x="118" y="299" fill="#7B93AB" font-size="9" font-weight="600">Flex</text>
+  <rect x="294" y="287" width="28" height="18" rx="4" fill="#101B26"/>
+  <text x="308" y="300" text-anchor="middle" fill="#00E5B4" font-size="11" font-weight="800">79</text>
+  <text x="20" y="317" fill="#8FA3B8" font-size="9">Fills missing Controller • S-tier on Ascent • Adds Smokes</text>
+  <text x="20" y="332" fill="#60758A" font-size="8.5">Role 32 | Util 22 | Syn 6 | Map 12 | You 8</text>
+
+  <!-- Card 3 -->
+  <rect x="10" y="346" width="320" height="58" rx="6" fill="#1D2C3B"/>
+  <text x="20" y="364" fill="#60758A" font-size="11" font-weight="800">#3</text>
+  <text x="40" y="364" fill="#ECE8E1" font-size="12" font-weight="700">KAY/O</text>
+  <rect x="86" y="352" width="26" height="15" rx="3" fill="#101B26"/>
+  <text x="99" y="363" text-anchor="middle" fill="#4ECDC4" font-size="8.5" font-weight="700">INI</text>
+  <text x="120" y="363" fill="#7B93AB" font-size="9" font-weight="600">Flex</text>
+  <rect x="294" y="351" width="28" height="18" rx="4" fill="#101B26"/>
+  <text x="308" y="364" text-anchor="middle" fill="#F5B749" font-size="11" font-weight="800">71</text>
+  <text x="20" y="381" fill="#8FA3B8" font-size="9">Double-Initiator flex • S-tier on Ascent • Adds Flash</text>
+  <text x="20" y="396" fill="#60758A" font-size="8.5">Role 19 | Util 18 | Syn 7 | Map 12 | You 8</text>
+</svg>

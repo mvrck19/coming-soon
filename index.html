@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Websites, APIs and apps by Panoulis: Running hours, a weather forecast that checks which model was right, and DDCBright for Windows.">
+<meta name="description" content="Websites, APIs and apps by Panoulis: Running hours, a weather forecast that checks which model was right, DDCBright for Windows, and VALPICK for Valorant.">
 <title>Panoulis</title>
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -141,6 +141,7 @@
   .p-running{--panel:#2e3237}
   .p-weather{--panel:#cfdde6}
   .p-ddc    {--panel:#e5ddf3}
+  .p-valpick{--panel:#f3dcdc}
   .p-hero   {--accent:var(--yellow);--soft:#fff3c4}
 
   .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -206,7 +207,7 @@
   <section class="hero wrap">
     <div>
       <h1>Hey, I’m Panagiotis. I&nbsp;build apps and websites.</h1>
-      <p class="lede">Three things I’ve built and run: a planner for the best times to go running, a weather forecast that checks which model was actually right, and a Windows app for monitor brightness.</p>
+      <p class="lede">Four things I’ve built and run: a planner for the best times to go running, a weather forecast that checks which model was actually right, a Windows app for monitor brightness, and a tray overlay for Valorant agent select.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#work">See my work</a>
         <a class="btn" href="#contact">Get in touch</a>
@@ -250,8 +251,8 @@
     <div class="section-head">
       <h2 id="work-title">Selected work</h2>
       <div class="filters" role="group" aria-label="Filter projects">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count">3</span></button>
-        <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps <span class="count">1</span></button>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count">4</span></button>
+        <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps <span class="count">2</span></button>
         <button class="filter" type="button" data-filter="web" aria-pressed="false">Websites <span class="count">2</span></button>
       </div>
     </div>
@@ -302,6 +303,20 @@
           <p class="desc">Monitor brightness from the Windows tray: a slider for each screen, a schedule that fades the screens in the evening, and an ambient mode that reads the room light through the webcam and learns how bright you like it.</p>
           <p class="stack">Made with C#, .NET 8, WPF and WPF-UI</p>
           <div class="links"><a class="hl" href="https://bright.panoulis.dev">Visit the site</a><a class="hl" href="https://github.com/mvrck19/ddcbright">See the code on GitHub</a></div>
+        </div>
+      </li>
+
+      <!-- Project 4: Windows app -->
+      <li class="project p-valpick" data-kind="app">
+        <div class="project-art" aria-hidden="true">
+          <img class="flyout" src="img/valpick-hud.svg" alt="" width="340" height="420" loading="lazy" style="width:min(62%,260px)">
+        </div>
+        <div>
+          <h3>VALPICK</h3>
+          <p class="meta">Windows app, 2026</p>
+          <p class="desc">A lightweight Windows tray overlay for Valorant that watches Agent Select using built-in Windows OCR, detects the map and your four teammates automatically, and ranks your best picks by team comp, utility gaps, synergies and personal comfort — staying hidden whenever you're out of Agent Select.</p>
+          <p class="stack">Made with Python, Tkinter, Win32 API and Windows WinRT OCR</p>
+          <div class="links"><a class="hl" href="https://valpick.panoulis.dev">Visit the site</a><a class="hl" href="https://github.com/mvrck19/valpick">See the code on GitHub</a></div>
         </div>
       </li>
     </ul>
